@@ -1,0 +1,6 @@
+<?php $__env->startSection('title', 'Pedidos admin | DU.HYPE'); ?>
+<?php $__env->startSection('content'); ?>
+<section class="section"><div class="section-heading"><span class="eyebrow">Admin</span><h1>Pedidos</h1></div><div class="table-wrap"><table><thead><tr><th>#</th><th>Cliente</th><th>Data</th><th>Status</th><th>Total</th><th></th></tr></thead><tbody><?php $__currentLoopData = $orders; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $order): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?><tr><td><?php echo e($order->id); ?></td><td><?php echo e($order->user->nome ?? 'Cliente'); ?></td><td><?php echo e($order->data_pedido->format('d/m/Y H:i')); ?></td><td><?php echo e($order->status_pagamento); ?></td><td>R$ <?php echo e(number_format($order->valor_total, 2, ',', '.')); ?></td><td><a href="<?php echo e(route('admin.orders.show', $order)); ?>">Ver</a></td></tr><?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?></tbody></table></div><?php echo e($orders->links()); ?></section>
+<?php $__env->stopSection(); ?>
+
+<?php echo $__env->make('layouts.app', array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?><?php /**PATH F:\projeto\duhype_laravel\resources\views/admin/orders/index.blade.php ENDPATH**/ ?>
